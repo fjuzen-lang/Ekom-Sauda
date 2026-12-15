@@ -277,8 +277,7 @@ function generateQuestionsFromContent(title, content, learningGoals, count = 4) 
   const usedIndices = new Set();
 
   const definitions = [];
-  const lines = (content || '').split('
-').map(l => l.trim()).filter(Boolean);
+  const lines = (content || '').split('\n').map(l => l.trim()).filter(Boolean);
   for (const line of lines) {
     const match = line.match(/^(?:[-•\d.]+\s*)?([A-ZÆØÅ][^:]{2,45}):\s*(.{20,180})$/);
     if (match) {
